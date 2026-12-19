@@ -58,6 +58,16 @@ jobs:
           echo "Project root: $ROOT"
           echo "PROJECT_DIR=$ROOT" >> "$GITHUB_ENV"
 
+      # Updater.java has two methods named schedule(Context): the alarm scheduler and the
+      # schedule-file loader. Rename the private loader so the Java compiler accepts the file.
+      - name: Fix duplicate schedule method in Updater.java
+        run: |
+          set -e
+          F="$PROJECT_DIR/app/src/main/java/com/jee/countdown/Updater.java"
+          sed -i 's/private static synchronized Schedule schedule(Context c)/private static synchronized Schedule loadSchedule(Context c)/' "$F"
+          sed -i 's/schedule(c)\./loadSchedule(c)./g' "$F"
+          grep -nF "loadSchedule" "$F"
+
       # Next version = last released v<MAJOR>.N tag + 1  ->  2.0, 2.1, 2.2 ...
       - name: Work out the next version
         run: |
@@ -117,4 +127,3 @@ jobs:
             JEE Countdown ${{ env.APP_VERSION }}. Install JEE-Countdown.apk, then add the widgets from your home screen widget list:
             JEE Mains Style 1, JEE Mains Style 2, JEE Advanced Style 1, JEE Advanced Style 2 and JEE Updates.
           files: JEE-Countdown.apk
-          
