@@ -13,7 +13,7 @@ import java.util.TreeMap;
 
 /**
  * The institute's test schedule (res/raw/schedule.txt): which test falls on which day, the
- * revision block of the week, and one hand-written quote per day. No Android classes in here.
+ * revision block of the week, and one hand-written note per day. No Android classes in here.
  */
 final class Schedule {
     static final ZoneId IST = ZoneId.of("Asia/Kolkata");
@@ -94,10 +94,12 @@ final class Schedule {
         return LocalDate.now(IST);
     }
 
-    /** The hand-written quote for this day, or null if the day is not in the schedule. */
+    /**
+     * Not used for the widget or the app quote line: those keep the old countdown-phase
+     * quotes, so the schedule notes are never shown as the daily quote.
+     */
     String quote(LocalDate d) {
-        Entry e = days.get(d);
-        return e == null || e.quote.isEmpty() ? null : e.quote;
+        return null;
     }
 
     /** Tests (and real exam days) strictly after {@code after}, soonest first. */
@@ -139,7 +141,7 @@ final class Schedule {
         return new ArrayList<>(blocks);
     }
 
-    /** Short line for the widget, e.g. "Next: RPTM-1 (Sat 12 Dec)  ·  GTM-2 + RPTA-1 (Sun 13 Dec)". Null if nothing is left. */
+    /** Short line for the widget, e.g. "Next: RPTM-1 (Sat 12 Dec)  \u00B7  GTM-2 + RPTA-1 (Sun 13 Dec)". Null if nothing is left. */
     String widgetLine(LocalDate today) {
         Entry now = todayEvent(today);
         List<Entry> next = upcoming(today, now != null ? 1 : 2);
