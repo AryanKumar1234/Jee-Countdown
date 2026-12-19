@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_bg" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="10dp" android:paddingEnd="10dp" android:paddingTop="6dp" android:paddingBottom="6dp">
+
+        <TextView
+        android:fontFamily="google-sans"
+            android:id="@+id/title"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="0.9"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="JEE MAINS 2027"
+            android:textColor="#FFFFFFFF"
+            android:textStyle="bold"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="6sp" android:autoSizeStepGranularity="1sp"
+            android:autoSizeMaxTextSize="40sp" />
+
+        <TextView
+            android:id="@+id/num"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="2.8"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="00:00:00:00:00"
+            android:fontFamily="google-sans"
+            android:fontFeatureSettings="tnum"
+            android:textColor="#FFFFFFFF"
+            android:textStyle="bold"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="12sp" android:autoSizeStepGranularity="1sp"
+            android:autoSizeMaxTextSize="150sp" />
+
+        <TextView
+        android:fontFamily="google-sans"
+            android:id="@+id/subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="0.9"
+            android:gravity="center"
+            android:maxLines="2"
+            android:textColor="#E6FFFFFF"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="6sp" android:autoSizeStepGranularity="1sp"
+            android:autoSizeMaxTextSize="36sp" />
+
+        <TextView
+            android:fontFamily="google-sans"
+            android:id="@+id/tests"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1.5"
+            android:gravity="center"
+            android:maxLines="4"
+            android:lineSpacingExtra="1dp"
+            android:textColor="#D9FFFFFF"
+            android:textStyle="bold"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="5sp" android:autoSizeStepGranularity="1sp"
+            android:autoSizeMaxTextSize="20sp" />
+    </LinearLayout>
+</FrameLayout>
