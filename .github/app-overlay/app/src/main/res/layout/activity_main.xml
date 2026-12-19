@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#080809">
+
+    <View android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="#16000000" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical" android:gravity="center_horizontal"
+        android:paddingStart="22dp" android:paddingEnd="22dp"
+        android:paddingTop="20dp" android:paddingBottom="12dp">
+
+        <TextView android:id="@+id/a_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="THE FINAL COUNTDOWN" android:textColor="#FFE10600"
+            android:textSize="11sp" android:letterSpacing="0.22" android:textStyle="bold" />
+
+        <TextView android:id="@+id/a_title" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="8dp"
+            android:gravity="center" android:maxLines="1" android:text="JEE MAINS 2027"
+            android:textColor="#FFFFFFFF" android:textSize="25sp" android:textStyle="bold"
+            android:autoSizeTextType="uniform" android:autoSizeMinTextSize="15sp"
+            android:autoSizeMaxTextSize="28sp" />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="5dp" android:text="CHOOSE YOUR EXAM"
+            android:textColor="#FF888888" android:textSize="10sp" android:letterSpacing="0.16" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="44dp"
+            android:orientation="horizontal" android:gravity="center" android:layout_marginTop="10dp">
+            <Button android:id="@+id/a_mains" android:layout_width="0dp" android:layout_height="match_parent"
+                android:layout_weight="1" android:text="JEE MAIN" android:textSize="11sp"
+                android:textStyle="bold" android:textColor="#FFFFFFFF" android:backgroundTint="#8E1717"
+                android:insetTop="0dp" android:insetBottom="0dp" />
+            <Button android:id="@+id/a_advanced" android:layout_width="0dp" android:layout_height="match_parent"
+                android:layout_weight="1" android:layout_marginStart="10dp" android:text="JEE ADVANCED"
+                android:textSize="11sp" android:textStyle="bold" android:textColor="#FFFFFFFF"
+                android:backgroundTint="#343438" android:insetTop="0dp" android:insetBottom="0dp" />
+        </LinearLayout>
+
+        <TextView android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="0.45" android:text="TIME REMAINING" android:gravity="center"
+            android:textColor="#FF777777" android:textSize="10sp" android:letterSpacing="0.2" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="4.4" android:orientation="vertical" android:gravity="center">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+                android:layout_weight="1" android:gravity="center" android:orientation="horizontal">
+                <TextView android:id="@+id/a_y" android:layout_width="0dp" android:layout_height="match_parent"
+                    android:layout_weight="1" android:gravity="center" android:text="00"
+                    android:textColor="#FFE10600" android:textSize="62sp" android:textStyle="bold"
+                    android:fontFeatureSettings="tnum" android:autoSizeTextType="uniform"
+                    android:autoSizeMinTextSize="26sp" android:autoSizeMaxTextSize="78sp" />
+                <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                    android:gravity="center_vertical" android:text="YEARS" android:textColor="#FFAAAAAA"
+                    android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#33222222" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+                android:layout_weight="1" android:gravity="center" android:orientation="horizontal">
+                <TextView android:id="@+id/a_d" android:layout_width="0dp" android:layout_height="match_parent"
+                    android:layout_weight="1" android:gravity="center" android:text="00"
+                    android:textColor="#FFE10600" android:textSize="62sp" android:textStyle="bold"
+                    android:fontFeatureSettings="tnum" android:autoSizeTextType="uniform"
+                    android:autoSizeMinTextSize="26sp" android:autoSizeMaxTextSize="78sp" />
+                <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                    android:gravity="center_vertical" android:text="DAYS" android:textColor="#FFAAAAAA"
+                    android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#33222222" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+                android:layout_weight="1" android:gravity="center" android:orientation="horizontal">
+                <TextView android:id="@+id/a_h" android:layout_width="0dp" android:layout_height="match_parent"
+                    android:layout_weight="1" android:gravity="center" android:text="00"
+                    android:textColor="#FFE10600" android:textSize="62sp" android:textStyle="bold"
+                    android:fontFeatureSettings="tnum" android:autoSizeTextType="uniform"
+                    android:autoSizeMinTextSize="26sp" android:autoSizeMaxTextSize="78sp" />
+                <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                    android:gravity="center_vertical" android:text="HOURS" android:textColor="#FFAAAAAA"
+                    android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#33222222" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+                android:layout_weight="1" android:gravity="center" android:orientation="horizontal">
+                <TextView android:id="@+id/a_m" android:layout_width="0dp" android:layout_height="match_parent"
+                    android:layout_weight="1" android:gravity="center" android:text="00"
+                    android:textColor="#FFE10600" android:textSize="62sp" android:textStyle="bold"
+                    android:fontFeatureSettings="tnum" android:autoSizeTextType="uniform"
+                    android:autoSizeMinTextSize="26sp" android:autoSizeMaxTextSize="78sp" />
+                <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                    android:gravity="center_vertical" android:text="MINUTES" android:textColor="#FFAAAAAA"
+                    android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#33222222" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="0dp"
+                android:layout_weight="1" android:gravity="center" android:orientation="horizontal">
+                <TextView android:id="@+id/a_s" android:layout_width="0dp" android:layout_height="match_parent"
+                    android:layout_weight="1" android:gravity="center" android:text="00"
+                    android:textColor="#FFE10600" android:textSize="62sp" android:textStyle="bold"
+                    android:fontFeatureSettings="tnum" android:autoSizeTextType="uniform"
+                    android:autoSizeMinTextSize="26sp" android:autoSizeMaxTextSize="78sp" />
+                <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                    android:gravity="center_vertical" android:text="SECONDS" android:textColor="#FFAAAAAA"
+                    android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView android:id="@+id/a_sub" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:minHeight="44dp" android:gravity="center"
+            android:maxLines="2" android:textColor="#FFB8B8B8" android:textSize="13sp" />
+        <TextView android:id="@+id/a_tests" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:gravity="center" android:visibility="gone"
+            android:layout_marginBottom="2dp" android:lineSpacingExtra="2dp"
+            android:maxLines="9" android:textColor="#FF8E8E96" android:textSize="11sp" />
+        <Button android:id="@+id/a_open_tests" android:layout_width="match_parent"
+            android:layout_height="48dp" android:layout_marginTop="6dp"
+            android:backgroundTint="#FFE10600" android:text="ALL TESTS &amp; SYLLABUS"
+            android:textColor="#FFFFFFFF" android:textSize="13sp" android:textStyle="bold"
+            android:letterSpacing="0.08" android:insetTop="0dp" android:insetBottom="0dp" />
+    </LinearLayout>
+    <TextView android:id="@+id/a_gear" android:layout_width="48dp" android:layout_height="48dp"
+        android:layout_gravity="top|end" android:layout_marginTop="10dp" android:layout_marginEnd="8dp"
+        android:gravity="center" android:text="&#9881;&#xFE0E;" android:textColor="#FF9A9AA2"
+        android:textSize="24sp" android:contentDescription="Widget display settings" />
+</FrameLayout>
