@@ -161,21 +161,9 @@ final class Schedule {
         return b == null ? null : b.text;
     }
 
-    /**
-     * Text for the Style 1 widgets: this week's syllabus plus today's and the next tests.
-     * Two logical lines so the widget shows the full picture without opening the app.
-     */
+    /** Text for the Style 1 widgets: today's and the next tests only. Null if nothing is left. */
     String widgetText(LocalDate today) {
-        String track = track(today);
-        String tests = widgetLine(today);
-        if (track == null && tests == null) return null;
-        StringBuilder sb = new StringBuilder();
-        if (track != null) sb.append("SYLLABUS \u00B7 ").append(track);
-        if (tests != null) {
-            if (sb.length() > 0) sb.append('\n');
-            sb.append(tests);
-        }
-        return sb.toString();
+        return widgetLine(today);
     }
 
     /** Multi-line text for the app screen: this week's track, today's test and the next few. Null if empty. */
