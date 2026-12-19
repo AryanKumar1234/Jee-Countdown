@@ -58,15 +58,16 @@ jobs:
           echo "Project root: $ROOT"
           echo "PROJECT_DIR=$ROOT" >> "$GITHUB_ENV"
 
-      # Updater.java has two methods named schedule(Context): the alarm scheduler and the
-      # schedule-file loader. Rename the private loader so the Java compiler accepts the file.
-      - name: Fix duplicate schedule method in Updater.java
+      # App updates from .github/app-overlay are copied over the extracted project.
+      # The removed "+" feature files are deleted so they are not packaged.
+      - name: Apply app updates
         run: |
           set -e
-          F="$PROJECT_DIR/app/src/main/java/com/jee/countdown/Updater.java"
-          sed -i 's/private static synchronized Schedule schedule(Context c)/private static synchronized Schedule loadSchedule(Context c)/' "$F"
-          sed -i 's/schedule(c)\./loadSchedule(c)./g' "$F"
-          grep -nF "loadSchedule" "$F"
+          cp -R .github/app-overlay/. "$PROJECT_DIR/"
+          rm -f "$PROJECT_DIR/app/src/main/java/com/jee/countdown/RainbowTextView.java" \
+                "$PROJECT_DIR/app/src/main/res/raw/padhle_names.txt" \
+                "$PROJECT_DIR/app/src/main/res/drawable/plus_bg.xml" \
+                "$PROJECT_DIR/app/src/main/res/drawable/plus_bg_white.xml"
 
       # Next version = last released v<MAJOR>.N tag + 1  ->  2.0, 2.1, 2.2 ...
       - name: Work out the next version
